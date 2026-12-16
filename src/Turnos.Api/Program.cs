@@ -53,7 +53,12 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 
 app.MapOpenApi();
-app.MapScalarApiReference("/docs", o => o.WithTitle("Turnos API"));
+app.MapScalarApiReference("/docs", o => o
+    .WithTitle("Turnos API")
+    .HideDeveloperTools()
+    .DisableAgent()
+    .DisableTelemetry()
+    .WithDotNetFlag(false));
 app.MapGet("/", () => Results.Redirect("/docs")).ExcludeFromDescription();
 
 app.UseCors();

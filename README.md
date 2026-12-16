@@ -8,6 +8,8 @@ API REST para **reservar turnos con profesionales** (peluquerías, consultorios,
 
 Hecha con **C# / .NET 10**, **Entity Framework Core**, **PostgreSQL**, autenticación **JWT**, tests automatizados y **Docker**.
 
+![Documentación interactiva de la API](docs/documentacion.jpg)
+
 ## Qué resuelve
 
 - **Disponibilidad real**: calcula los horarios libres de un profesional según su horario semanal (con cortes, por ejemplo 9-13 y 15-19), la duración del servicio y los turnos ya tomados.
