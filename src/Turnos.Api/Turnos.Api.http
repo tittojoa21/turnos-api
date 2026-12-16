@@ -1,0 +1,21 @@
+@host = http://localhost:5080
+
+### Login como administrador (usuario de ejemplo)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@turnos.dev", "password": "Admin1234!" }
+
+### Profesionales
+GET {{host}}/api/professionals
+
+### Horarios libres
+GET {{host}}/api/professionals/1/availability?serviceId=1&date=2027-01-11
+
+### Reservar un turno
+POST {{host}}/api/appointments
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "professionalId": 1, "serviceId": 1, "start": "2027-01-11T10:00:00" }
